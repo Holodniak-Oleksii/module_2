@@ -559,63 +559,50 @@ const UI = (() => {
     }
   }
 
+  function _buildExportData() {
+    if (!network || !trainResult) return null;
+    return {
+      task: TASK_LABEL,
+      params: _getParams(),
+      stats: network.getStats(),
+      trainResult,
+      testHistory,
+      experiments,
+      logs: Logger.getEntries(),
+    };
+  }
+
   function handleExportJSON() {
     try {
-      if (!network || !trainResult) {
+      const data = _buildExportData();
+      if (!data) {
         Logger.log("Немає даних для експорту", "WARN");
         alert("Спочатку навчіть мережу, щоб сформувати звіт.");
         return;
       }
-
-      const stats = network.getStats();
-      const params = _getParams();
-
-      const payload = {
-        meta: {
-          appVersion: CONFIG.version,
-          exportedAt: new Date().toISOString(),
-          task: TASK_LABEL,
-        },
-        parameters: {
-          kohNeurons: params.kohNeurons,
-          learningRateKohonen: params.learningRateKohonen,
-          learningRateGrossberg: params.learningRateGrossberg,
-          maxEpochs: params.maxEpochs,
-          inputSize: stats.inputSize,
-          outputSize: stats.outputSize,
-        },
-        weights: {
-          kohonen: trainResult.finalWeightsKoh,
-          grossberg: trainResult.finalWeightsGross,
-        },
-        training: {
-          errors: trainResult.errors,
-          finalError: trainResult.errors.at(-1),
-        },
-        tests: testHistory,
-        experiments,
-        logs: Logger.getEntries(),
-      };
-
-      const prefix = CONFIG.paths?.reportFilePrefix ?? "mzp_report";
-      const timestamp = new Date()
-        .toISOString()
-        .slice(0, 19)
-        .replace(/[:]/g, "-");
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${prefix}_v${CONFIG.version}_${timestamp}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      Logger.log("Звіт JSON успішно завантажено", "INFO");
+      if (!Exporter.exportJSON(data)) {
+        alert("Не вдалося зберегти звіт. Спробуйте ще раз.");
+      }
     } catch (e) {
       Logger.log(`Помилка експорту JSON: ${e.message}`, "ERROR");
       alert("Не вдалося зберегти звіт. Спробуйте ще раз.");
+    }
+  }
+
+  function handleExportCSV() {
+    try {
+      const data = _buildExportData();
+      if (!data) {
+        Logger.log("Немає даних для експорту CSV", "WARN");
+        alert("Спочатку навчіть мережу, щоб сформувати звіт.");
+        return;
+      }
+      if (!Exporter.exportCSV(data)) {
+        alert("Не вдалося зберегти звіт CSV. Спробуйте ще раз.");
+      }
+    } catch (e) {
+      Logger.log(`Помилка експорту CSV: ${e.message}`, "ERROR");
+      alert("Не вдалося зберегти звіт CSV. Спробуйте ще раз.");
     }
   }
 
@@ -721,6 +708,7 @@ const UI = (() => {
       _el("btnReset").addEventListener("click", handleReset);
       _el("btnPredict").addEventListener("click", handlePredict);
       _el("btnExportJSON").addEventListener("click", handleExportJSON);
+      _el("btnExportCSV").addEventListener("click", handleExportCSV);
       _el("btnExportLog").addEventListener("click", handleExportLog);
       _el("btnExportState").addEventListener("click", handleExportState);
       _el("btnImportState").addEventListener("click", handleImportState);
@@ -752,6 +740,7 @@ const UI = (() => {
     handleTrain,
     handlePredict,
     handleExportJSON,
+    handleExportCSV,
     handleReset,
   };
 })();

@@ -1,31 +1,33 @@
-graph LR
-    Index(index.html) --- App[app-boot.js]
-    
-    subgraph UI_Layer [Рівень інтерфейсу]
-        App --> UI[ui.js]
-        UI --> Val[validation.js]
-        UI --> Charts[charts.js]
-    end
-    
-    subgraph Logic_Layer [Ядро мережі]
-        App --> Net[network.js]
-        Net --> Koh[kohonen.js]
-        Net --> Gross[grossberg.js]
-    end
-    
-    subgraph Data_Layer [Дані та сервіси]
-        App --> Config[config.js / config.json]
-        App --> Storage[storage.js]
-        App --> Log[logger.js]
-    end
-
-    %% Чорно-біла стилізація
-    classDef plain fill:#fff,stroke:#000,stroke-width:1px,color:#000;
-    classDef bold fill:#fff,stroke:#000,stroke-width:3px,color:#000;
-    
-    class Index,UI,Val,Charts,Net,Koh,Gross,Config,Storage,Log plain;
-    class App bold;
-
-    style UI_Layer fill:none,stroke:#000,stroke-dasharray: 5 5
-    style Logic_Layer fill:none,stroke:#000,stroke-dasharray: 10 5
-    style Data_Layer fill:none,stroke:#000,stroke-dasharray: 2 2
+graph LR
+    Index(index.html) --- App[app-boot.js]
+    
+    subgraph UI_Layer [Рівень інтерфейсу]
+        App --> UI[ui.js]
+        UI --> Val[validation.js]
+        UI --> Charts[charts.js]
+        UI --> Exp[export.js]
+    end
+    
+    subgraph Logic_Layer [Ядро мережі]
+        App --> Net[network.js]
+        Net --> Koh[kohonen.js]
+        Net --> Gross[grossberg.js]
+    end
+    
+    subgraph Data_Layer [Дані та сервіси]
+        App --> Config[config.js / config.json]
+        App --> Storage[storage.js]
+        App --> Log[logger.js]
+    end
+
+    classDef plain fill:#fff,stroke:#000,stroke-width:1px,color:#000;
+    classDef bold fill:#fff,stroke:#000,stroke-width:3px,color:#000;
+    classDef new fill:#fff,stroke:#000,stroke-width:2px,stroke-dasharray:4 2,color:#000;
+    
+    class Index,UI,Val,Charts,Net,Koh,Gross,Config,Storage,Log plain;
+    class Exp new;
+    class App bold;
+
+    style UI_Layer fill:none,stroke:#000,stroke-dasharray: 5 5
+    style Logic_Layer fill:none,stroke:#000,stroke-dasharray: 10 5
+    style Data_Layer fill:none,stroke:#000,stroke-dasharray: 2 2

@@ -8,7 +8,7 @@ const DEFAULT_NETWORK_COLORS = [
 ];
 
 const DEFAULT_CONFIG = {
-  version: "1.0.1",
+  version: "1.1.0",
   locale: "uk",
   appTitle: "Мережа зустрічного поширення",
   paths: {
