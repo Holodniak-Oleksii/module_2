@@ -1,0 +1,33 @@
+graph TD
+  %% Визначення стилів для відповідності ДСТУ
+  Start([Початок]) --> Input[/Введення параметрів: нейрони, LR, епохи/]
+  
+  Input --> Validate{Валідація: <br/>нейронів >= 6?}
+  
+  Validate -- Ні --> Error[Вивід повідомлення про помилку]
+  Error --> Input
+  
+  Validate -- Так --> Init[Ініціалізація випадкових ваг <br/>Кохонена та Гроссберга]
+  
+  Init --> LoopStart{Цикл по епохах <br/>від 1 до MaxEpochs}
+  
+  LoopStart -- Процес навчання --> Step1[Вибір вхідного вектора RGB]
+  Step1 --> Step2[Пошук нейрона-переможця <br/>в шарі Кохонена]
+  Step2 --> Step3[Корекція ваг переможця <br/>за правилом Кохонена]
+  Step3 --> Step4[Корекція ваг <br/>шару Гроссберга]
+  
+  Step4 --> LoopEnd[Кінець ітерації епохи]
+  LoopEnd --> UpdateMSE[Розрахунок MSE та <br/>оновлення графіка]
+  UpdateMSE --> LoopStart
+  
+  LoopStart -- Всі епохи пройдені --> UI[/Відображення результатів <br/>та активація Тестування/]
+  
+  UI --> End([Кінець])
+
+  %% Стилізація згідно стандарту
+  style Start fill:#fff,stroke:#000,stroke-width:2px
+  style End fill:#fff,stroke:#000,stroke-width:2px
+  style Validate fill:#fff,stroke:#000,stroke-width:2px
+  style LoopStart fill:#fff,stroke:#000,stroke-width:2px
+  style Input fill:#fff,stroke:#000,stroke-width:2px
+  style UI fill:#fff,stroke:#000,stroke-width:2px
